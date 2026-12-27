@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123c3a">
+<title>مشغّل الصوت</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="disc" aria-hidden="true"></div>
+  <h1 id="title">المقطع الصوتي</h1>
+  <p id="status" role="status">جارٍ تحميل الملف…</p>
+
+  <input id="seek" type="range" min="0" max="100" step="0.1" value="0" dir="ltr" aria-label="موضع التشغيل" disabled>
+  <div class="times" dir="ltr"><span id="current">0:00</span><span id="duration">--:--</span></div>
+
+  <div class="controls">
+    <button id="stop" aria-label="إيقاف" title="إيقاف"></button>
+    <button id="play" aria-label="تشغيل" title="تشغيل"></button>
+    <span></span>
+  </div>
+  <label class="add">إضافة ملف صوتي
+    <input id="file" type="file" accept="audio/*,.mp3" multiple>
+  </label>
+  <ul id="list"></ul>
+  <button id="install" hidden>تثبيت التطبيق</button>
+  <audio id="audio" preload="metadata"></audio>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
